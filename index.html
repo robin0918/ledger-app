@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>记账本 ✨</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 左侧边栏 -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">💰</span>
+                <span class="logo-text">记账本</span>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-page="home">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">首页</span>
+                </button>
+                <button class="nav-item" data-page="add">
+                    <span class="nav-icon">✏️</span>
+                    <span class="nav-text">记一笔</span>
+                </button>
+                <button class="nav-item" data-page="calendar">
+                    <span class="nav-icon">📅</span>
+                    <span class="nav-text">日历</span>
+                </button>
+                <button class="nav-item" data-page="stats">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">统计</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">🐉</div>
+                    <div class="user-name">龙王</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部搜索栏 -->
+            <header class="top-bar">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="搜索交易记录...">
+                </div>
+                <div class="header-actions">
+                    <button class="btn-primary" id="quickAddBtn">+ 快速记一笔</button>
+                </div>
+            </header>
+
+            <!-- 页面容器 -->
+            <div class="page-container">
+                <!-- 首页 -->
+                <div class="page active" id="homePage">
+                    <div class="stats-cards">
+                        <div class="stat-card income">
+                            <div class="stat-label">本月收入</div>
+                            <div class="stat-value" id="monthIncome">¥0</div>
+                            <div class="stat-trend up">↑ 较上月</div>
+                        </div>
+                        <div class="stat-card expense">
+                            <div class="stat-label">本月支出</div>
+                            <div class="stat-value" id="monthExpense">¥0</div>
+                            <div class="stat-trend down">↓ 较上月</div>
+                        </div>
+                        <div class="stat-card balance">
+                            <div class="stat-label">本月结余</div>
+                            <div class="stat-value" id="monthBalance">¥0</div>
+                            <div class="stat-badge" id="balanceBadge">良好</div>
+                        </div>
+                    </div>
+
+                    <div class="recent-section">
+                        <div class="section-header">
+                            <h2>最近记录</h2>
+                            <span class="record-count" id="recordCount">0 笔</span>
+                        </div>
+                        <div class="records-list" id="recordsList">
+                            <!-- 记录列表 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 记一笔页面 -->
+                <div class="page" id="addPage">
+                    <div class="add-form-container">
+                        <h2>记一笔</h2>
+                        <form id="addForm" class="add-form">
+                            <div class="form-group">
+                                <label>类型</label>
+                                <div class="type-selector">
+                                    <button type="button" class="type-btn active" data-type="expense">支出</button>
+                                    <button type="button" class="type-btn" data-type="income">收入</button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>金额</label>
+                                <input type="number" id="amount" placeholder="0.00" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label>分类</label>
+                                <select id="category" required>
+                                    <optgroup label="支出分类" id="expenseCategories">
+                                        <option value="food">🍔 餐饮</option>
+                                        <option value="transport">🚗 交通</option>
+                                        <option value="shopping">🛍️ 购物</option>
+                                        <option value="entertainment">🎮 娱乐</option>
+                                        <option value="utilities">💡 水电费</option>
+                                        <option value="rent">🏠 房租</option>
+                                        <option value="salary">💼 工资</option>
+                                        <option value="bonus">🎁 奖金</option>
+                                        <option value="investment">📈 投资</option>
+                                        <option value="other">📦 其他</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>日期</label>
+                                <input type="date" id="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label>备注</label>
+                                <textarea id="note" placeholder="添加备注..." rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn-submit">💾 保存</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 日历页面 -->
+                <div class="page" id="calendarPage">
+                    <div class="calendar-container">
+                        <div class="calendar-header">
+                            <button class="calendar-nav" id="prevMonth">‹</button>
+                            <h2 id="calendarTitle">2024年1月</h2>
+                            <button class="calendar-nav" id="nextMonth">›</button>
+                        </div>
+                        <div class="calendar-quick-jump">
+                            <select id="jumpYear"></select>
+                            <span>年</span>
+                            <select id="jumpMonth"></select>
+                            <span>月</span>
+                            <button class="btn-jump" id="jumpBtn">跳转</button>
+                        </div>
+                        <div class="calendar-grid">
+                            <div class="calendar-weekdays">
+                                <span>日</span>
+                                <span>一</span>
+                                <span>二</span>
+                                <span>三</span>
+                                <span>四</span>
+                                <span>五</span>
+                                <span>六</span>
+                            </div>
+                            <div class="calendar-days" id="calendarDays">
+                                <!-- 日期由 JS 生成 -->
+                            </div>
+                        </div>
+                        <div class="calendar-stats" id="calendarStats">
+                            <!-- 当日统计 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 统计页面 -->
+                <div class="page" id="statsPage">
+                    <div class="stats-container">
+                        <h2>月度统计</h2>
+                        <div class="stats-filter">
+                            <select id="statsYear"></select>
+                            <span>年</span>
+                            <select id="statsMonth"></select>
+                            <span>月</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="expenseChart"></canvas>
+                        </div>
+                        <div class="category-breakdown" id="categoryBreakdown">
+                            <!-- 分类明细 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 快速记一笔弹窗 -->
+    <div class="modal" id="quickModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>快速记一笔</h3>
+                <button class="modal-close" id="closeModal">×</button>
+            </div>
+            <form id="quickForm" class="quick-form">
+                <div class="quick-type-selector">
+                    <button type="button" class="type-btn active" data-type="expense">支出</button>
+                    <button type="button" class="type-btn" data-type="income">收入</button>
+                </div>
+                <input type="number" id="quickAmount" placeholder="金额" required>
+                <input type="text" id="quickNote" placeholder="备注">
+                <button type="submit" class="btn-submit">💾 保存</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 删除确认弹窗 -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content small">
+            <h3>确认删除</h3>
+            <p>确定要删除这条记录吗？</p>
+            <div class="modal-actions">
+                <button class="btn-cancel" id="cancelDelete">取消</button>
+                <button class="btn-danger" id="confirmDelete">删除</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
